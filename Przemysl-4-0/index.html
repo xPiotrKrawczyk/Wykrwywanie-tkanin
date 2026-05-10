@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detektor defektów tkanin</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-noise" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <section class="detector-app panel">
+        <div class="app-topbar"></div>
+
+        <header class="app-header">
+          <div>
+            <p class="app-kicker">Textile Vision Lab</p>
+            <h1>Detektor defektów tkanin</h1>
+          </div>
+
+          <div class="header-status">
+            <span class="status-label">Status analizy</span>
+            <strong class="status-pill" data-live="analysisState">
+              Wczytano próbkę demo.
+            </strong>
+          </div>
+        </header>
+
+        <div class="app-layout">
+          <aside class="sidebar">
+            <section class="card-block">
+              <h2>Wejście</h2>
+
+              <label class="file-picker">
+                <span>Zdjęcie materiału</span>
+                <input type="file" id="imageUpload" accept="image/*" />
+              </label>
+
+              <div class="action-row">
+                <button class="button button-primary" id="loadDemoButton" type="button">
+                  Próbka demo
+                </button>
+                <button class="button button-secondary" id="analyzeButton" type="button">
+                  Analizuj
+                </button>
+              </div>
+            </section>
+
+            <section class="card-block">
+              <h2>Ustawienia</h2>
+
+              <form class="control-form">
+                <label class="control">
+                  <span>Czułość wykrywania</span>
+                  <div class="range-line">
+                    <input type="range" id="sensitivity" min="35" max="90" step="1" value="58" />
+                    <output for="sensitivity" data-output="sensitivity">58/100</output>
+                  </div>
+                </label>
+
+                <label class="control">
+                  <span>Minimalny obszar defektu</span>
+                  <div class="range-line">
+                    <input type="range" id="minArea" min="40" max="1200" step="10" value="140" />
+                    <output for="minArea" data-output="minArea">140 px</output>
+                  </div>
+                </label>
+
+                <label class="toggle">
+                  <input type="checkbox" id="showOverlay" checked />
+                  <span>Pokaż overlay i bounding boxy</span>
+                </label>
+              </form>
+            </section>
+
+            <section class="card-block">
+              <h2>Wynik</h2>
+
+              <div class="stat-grid">
+                <article class="mini-stat">
+                  <span>Obszary</span>
+                  <strong data-stat="count">0</strong>
+                </article>
+                <article class="mini-stat">
+                  <span>Maska</span>
+                  <strong data-stat="coverage">0%</strong>
+                </article>
+                <article class="mini-stat mini-stat-wide">
+                  <span>Dominujący typ</span>
+                  <strong data-stat="dominant">Brak defektów</strong>
+                </article>
+                <article class="mini-stat">
+                  <span>Pewność</span>
+                  <strong data-live="confidence">0%</strong>
+                </article>
+                <article class="mini-stat">
+                  <span>Ryzyko</span>
+                  <strong data-live="risk">Niskie</strong>
+                </article>
+                <article class="mini-stat mini-stat-wide">
+                  <span>Priorytet</span>
+                  <strong data-live="priority">Niski</strong>
+                </article>
+              </div>
+            </section>
+          </aside>
+
+          <section class="workspace">
+            <div class="canvas-grid">
+              <article class="canvas-card">
+                <div class="canvas-head">
+                  <h2>Obraz wejściowy</h2>
+                </div>
+                <canvas id="fabricCanvas" width="760" height="440" aria-label="Podgląd obrazu wejściowego"></canvas>
+              </article>
+
+              <article class="canvas-card">
+                <div class="canvas-head">
+                  <h2>Maska defektów</h2>
+                </div>
+                <canvas id="maskCanvas" width="760" height="440" aria-label="Podgląd maski defektów"></canvas>
+              </article>
+            </div>
+
+            <div class="result-strip">
+              <article class="result-card result-card-wide">
+                <span>Rekomendacja</span>
+                <strong data-live="recommendation">Oczekiwanie na analizę</strong>
+              </article>
+              <article class="result-card">
+                <span>Rozmiar analizy</span>
+                <strong data-live="analysisSize">0 × 0</strong>
+              </article>
+              <article class="result-card result-card-wide">
+                <span>Podsumowanie</span>
+                <strong data-live="summary">Wczytaj obraz materiału, aby rozpocząć analizę.</strong>
+              </article>
+            </div>
+
+            <section class="report-box">
+              <div class="report-head">
+                <h2>Wykrycia</h2>
+              </div>
+              <div class="detection-list" id="detectionList"></div>
+            </section>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
